@@ -694,6 +694,44 @@ None (first task)
 - `README.md` - Project documentation
 ```
 
+#### Chief of Staff (`chief-of-staff`)
+
+**Purpose**: High-level orchestration agent that surveys the repository, coordinates the full project planning pipeline (PRD → Architecture → Tasks), tracks progress across all projects, and provides prioritized recommendations.
+
+**Location**: `.claude/agents/chief-of-staff.md`
+
+**Model**: Opus (most capable — handles cross-project reasoning)
+
+**Capabilities**:
+- Surveys the entire `projects/` directory to determine each project's pipeline stage
+- Produces concise status reports with tables and immediate priorities
+- Kicks off new projects end-to-end by coordinating `prd-generator` → `prd-to-architecture` → `task-breakdown`
+- Identifies pipeline gaps (projects missing PRD, Architecture, or Tasks)
+- Recommends the top 3 concrete next actions across all projects with rationale
+
+**How to Use**:
+
+```
+"Use the chief-of-staff agent to give me a status report"
+"Use the chief-of-staff agent to kick off a new project: [idea]"
+"Use the chief-of-staff agent to tell me what I should work on next"
+```
+
+**Modes**:
+- **Status Report** — Full repository overview with project stages, task counts, and immediate priorities
+- **Kick Off New Project** — Orchestrates the full pipeline for a new idea
+- **Pipeline Gap Fill** — Identifies which agent to invoke next for stalled projects
+- **Next Actions** — Top 3 prioritized tasks across all projects
+
+**Output**: Structured reports in the conversation; delegates file creation to other agents via explicit handoff instructions.
+
+**Workflow Integration**:
+
+The chief-of-staff is the entry point for all project work:
+1. **New project**: ask chief-of-staff → it coordinates prd-generator → prd-to-architecture → task-breakdown
+2. **Status check**: ask chief-of-staff → it surveys all projects and reports stage + progress
+3. **Prioritization**: ask chief-of-staff → it reads all task files and recommends what to do next
+
 ### Adding New Agents
 
 To create additional custom agents:
